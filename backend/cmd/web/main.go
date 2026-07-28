@@ -20,4 +20,8 @@ func main() {
 	fileServer := http.FileServer(http.Dir("./ui/static/"))
 	mux.Handle("/static/", http.StripPrefix("/static", fileServer))
 
+	// Register static files route
+
+	mux.HandleFunc("/", appHandlers.Home)
+	mux.HandleFunc("/artist", appHandlers.ArtistDetail)
 }
