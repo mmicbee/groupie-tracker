@@ -38,6 +38,10 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Artist Page for ID" + idStr + " -Routing works!"))
 		return
 	}
-	
+	// Execute specific layout template block and pass the data.
+	if err := tmpl.ExecuteTemplate(w, "layout", artistData); err != nil {
+		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+		return
+	}
 
 }
