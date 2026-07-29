@@ -3,11 +3,12 @@ package main
 import (
 	"log"
 	"net/http"
+	"groupie-tracker/internal/services"
 )
 
 func main() {
 // Initialize services
-artistService := service.NewArtistService()
+artistService := services.NewArtistService()
 
 // Initialize Handlers with Service dependancy
 applications := handlers.NewHandler(artistService)
