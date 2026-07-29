@@ -1,6 +1,8 @@
 package services
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestGetAllArtists(t *testing.T) {
 	artists, err := GetAllArtists()
@@ -22,7 +24,7 @@ func TestGetArtistByID(t *testing.T) {
 	}
 
 	if artist.ID != 1 {
-		t.Errorf("expected artist ID 1, got %d", artist.ID)
+		t.Errorf("expected ID 1, got %d", artist.ID)
 	}
 }
 
@@ -30,7 +32,7 @@ func TestGetArtistByIDNotFound(t *testing.T) {
 	artist, err := GetArtistByID(999999)
 
 	if err == nil {
-		t.Fatal("expected error for missing artist")
+		t.Fatal("expected error but got nil")
 	}
 
 	if artist != nil {
@@ -64,6 +66,55 @@ func TestArtistDoesNotExist(t *testing.T) {
 
 func TestSearchArtists(t *testing.T) {
 	results, err := SearchArtists("queen")
+
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	if len(results) == 0 {
+		t.Fatal("expected results")
+	}
+}
+
+func TestSearchArtistsByMember(t *testing.T) {
+	results, err := SearchArtistsByMember("freddie")
+
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	if len(results) == 0 {
+		t.Fatal("expected results")
+	}
+
+	found := false
+
+	for _, artist := range results {
+		if artist.Name == "Queen" {
+			found = true
+			break
+		}
+	}
+
+	if !found {
+		t.Fatal("expected Queen in results")
+	}
+}
+
+func TestSearchArtistsByAlbum(t *testing.T) {
+	results, err := SearchArtistsByAlbum("2000")
+
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	if len(results) == 0 {
+		t.Fatal("expected search results")
+	}
+}
+
+func TestSearchArtistsByCreationYear(t *testing.T) {
+	results, err := SearchArtistsByCreationYear("1968")
 
 	if err != nil {
 		t.Fatalf("expected no error, got %v", err)
