@@ -20,5 +20,13 @@ func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 		http.Error(w, statusMsg, statusCode)
 		return
 	}
+	data := ErrorData {
+		StatusCOde: statusCode,
+		StatusMsg: statusMsg,
+	}
+	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
+		log.Printf("[ERROR] Could not execute error template: %v", err)
+		http.Error(w, statusMsg, statusCode)
+	}
 
 }
