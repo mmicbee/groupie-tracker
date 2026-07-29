@@ -21,5 +21,10 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusNotFound, "404 Page Not Found")
 		return
 	}
-
+	// HTTP method check
+	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", http.MethodGet)
+		RenderError(w, http.StatusMethodNotAllowed, "405 Method Not Allowed")
+		return
+	}
 }
