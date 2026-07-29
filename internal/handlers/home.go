@@ -27,4 +27,18 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusMethodNotAllowed, "405 Method Not Allowed")
 		return
 	}
+	artists, err := h.Service.GetAllArtists()
+	if err != nil {
+		log.Printf("[ERROR] Failed to Fetch artists: %v", err)
+		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+		return
+	}
+	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
+	if err != nil {
+		w.Write([]byte("Home Page - Routing Works!"))
+		return
+	}
+	if err := tmpl.ExecuteTemplate(w, "layout", artists); err != nil {
+		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+	}
 }
