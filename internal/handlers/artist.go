@@ -6,20 +6,30 @@ import (
 	"net/http"
 	"strconv"
 )
+// artists handles incoming http requests for retrieving a specific artist's details
 func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
 		RenderError(w, http.StatusMethodNotAllowed, "405 Method Not Allowed")
 		return
-	}
+	} 
+	// etract the artis id parameter from ht URL query string
 	idStr := r.URL.Query().Get("id")
 	if idStr == "" {
 		RenderError(w, http.StatusBadRequest, "400 Bad Request: Missing ID")
 		return
 	}
+	// convert the ID from string to an integer and ensure it is a positive number
 	id, err := strconv.Atoi(idStr)
 	if err != nil || id <= 0 {
 		RenderError(w, http.StatusBadRequest, "400 Bad Request: Invalid ID")
 		return
+	}
+	// Fetch Artist data from the backend service.
+	artistData, err := h.Service.GetArtistDetails(id)
+	if err != nil {
+		log.Printf("[ERROR] Artist details fetch failed for ID %d: %v", id, err)
+		RenderError(w, http.StatusNotFound, "404 Artist Not Found")
+		return 
 	}
 }
