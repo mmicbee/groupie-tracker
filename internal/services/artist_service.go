@@ -1,6 +1,7 @@
 package services
 
 import (
+	"fmt"
 	"groupie-tracker/internal/client"
 	"groupie-tracker/internal/models"
 )
