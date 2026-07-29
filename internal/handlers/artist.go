@@ -32,4 +32,12 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusNotFound, "404 Artist Not Found")
 		return 
 	}
+	// Execute the template and parse the artist data to the frontend
+	tmpl, err := template.ParseFiles("templates/layout.html," "templates/artist.hmtl")
+	if err != nil {
+		w.Write([]byte("Artist Page for ID" + idStr + " -Routing works!"))
+		return
+	}
+	
+
 }
