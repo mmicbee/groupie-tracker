@@ -4,9 +4,11 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+
 	"groupie-tracker/internal/services"
 )
-// Handle structural wrapper containing application dependancies
+
+// Handler holds application dependencies like services.
 type Handler struct {
 	Service services.Service
 }
