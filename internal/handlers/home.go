@@ -4,41 +4,55 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+
 	"groupie-tracker/internal/services"
 )
-// Handle structural wrapper containing application dependancies
+
+// Handler holds application dependencies like services.
 type Handler struct {
-	Service services.Service
+	ArtistService services.ArtistService
+	SearchService services.SearchService
 }
-// NeeHandler initializes a new handler instance with injected services
-func NewHandler(s services.Service) *Handler {
-	return &Handler{Service: s}
+
+// NewHandler initializes a new handler instance with injected services.
+func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchService) *Handler {
+	return &Handler{
+		ArtistService: artistSvc,
+		SearchService: searchSvc,
+	}
 }
-// Home handles incomming HTTP requests for the main landing page.
+
+// Home handles incoming HTTP requests for the main landing page.
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
-	//Guard stric URL path check to prevent /unknown from serving  the home page).
+	// Strict URL path check to prevent catch-all routing (e.g., /unknown) from serving home.
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "404 Page Not Found")
 		return
 	}
+
 	// HTTP method check
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
 		RenderError(w, http.StatusMethodNotAllowed, "405 Method Not Allowed")
 		return
 	}
-	artists, err := h.Service.GetAllArtists()
+
+	// Fetch artists using h.ArtistService
+	artists, err := h.ArtistService.GetAllArtists()
 	if err != nil {
-		log.Printf("[ERROR] Failed to Fetch artists: %v", err)
+		log.Printf("[ERROR] Failed to fetch artists: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
+
 	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
 	if err != nil {
 		w.Write([]byte("Home Page - Routing Works!"))
 		return
 	}
+
 	if err := tmpl.ExecuteTemplate(w, "layout", artists); err != nil {
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+		return
 	}
 }

@@ -26,14 +26,14 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Fetch Artist data from the backend service.
-	artistData, err := h.Service.GetArtistDetails(id)
+	artistData, err := h.ArtistService.GetArtistDetails(id)
 	if err != nil {
 		log.Printf("[ERROR] Artist details fetch failed for ID %d: %v", id, err)
 		RenderError(w, http.StatusNotFound, "404 Artist Not Found")
 		return 
 	}
 	// Execute the template and parse the artist data to the frontend
-	tmpl, err := template.ParseFiles("templates/layout.html," "templates/artist.hmtl")
+	tmpl, err := template.ParseFiles("templates/layout.html", "templates/artist.html")
 	if err != nil {
 		w.Write([]byte("Artist Page for ID" + idStr + " -Routing works!"))
 		return
