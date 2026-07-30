@@ -40,13 +40,26 @@ func (s *artistService) GetArtistByID(id int) (*models.Artist, error) {
 		}
 	}
 
-	// No artist found with the given ID.
 	return nil, fmt.Errorf("artist with ID %d not found", id)
 }
 
-// ArtistExists checks whether an artist with the given ID exists.
-func ArtistExists(id int) (bool, error) {
-	// Get all artists.
+// GetArtistDetails fetches and constructs the full ArtistPageData for artist.html
+func (s *artistService) GetArtistDetails(id int) (models.ArtistPageData, error) {
+	artist, err := s.GetArtistByID(id)
+	if err != nil {
+		return models.ArtistPageData{}, err
+	}
+
+	// Stashing artist into PageData structure for the handler
+	pageData := models.ArtistPageData{
+		Artist: *artist,
+	}
+
+	return pageData, nil
+}
+
+// ArtistExists checks whether an artist with the given ID exists
+func (s *artistService) ArtistExists(id int) (bool, error) {
 	artists, err := client.GetArtists()
 	if err != nil {
 		return false, err
