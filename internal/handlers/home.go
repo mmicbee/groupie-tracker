@@ -12,9 +12,13 @@ import (
 type Handler struct {
 	Service services.Service
 }
-// NeeHandler initializes a new handler instance with injected services
-func NewHandler(s services.Service) *Handler {
-	return &Handler{Service: s}
+
+// NewHandler initializes a new handler instance with injected services.
+func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchService) *Handler {
+	return &Handler{
+		ArtistService: artistSvc,
+		SearchService: searchSvc,
+	}
 }
 // Home handles incomming HTTP requests for the main landing page.
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
