@@ -10,7 +10,8 @@ import (
 
 // Handler holds application dependencies like services.
 type Handler struct {
-	Service services.Service
+	ArtistService services.ArtistService
+	SearchService services.SearchService
 }
 
 // NewHandler initializes a new handler instance with injected services.
@@ -20,13 +21,15 @@ func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchServi
 		SearchService: searchSvc,
 	}
 }
-// Home handles incomming HTTP requests for the main landing page.
+
+// Home handles incoming HTTP requests for the main landing page.
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
-	//Guard stric URL path check to prevent /unknown from serving  the home page).
+	// Strict URL path check to prevent catch-all routing (e.g., /unknown) from serving home.
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "404 Page Not Found")
 		return
 	}
+
 	// HTTP method check
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
