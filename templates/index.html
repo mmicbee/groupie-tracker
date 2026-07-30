@@ -1,11 +1,13 @@
+{{define "content"}}
+
 <section class="hero">
 
-    <h1>Discover Music Artists</h1>
+    <h1>Discover Your Favorite Artists</h1>
 
     <p>
 
         Browse artists, explore band members,
-        albums and concert information.
+        albums and concert locations.
 
     </p>
 
@@ -13,58 +15,38 @@
 
 <section class="artist-grid">
 
-<div class="artist-card">
-
-<img src="https://picsum.photos/300/300?1">
-
-<h2>Little Mix</h2>
-
-<p>Created: 2011</p>
-
-<p>Members: 4</p>
-
-<button>
-
-View Details
-
-</button>
-
-</div>
+{{range .Artists}}
 
 <div class="artist-card">
 
-<img src="https://picsum.photos/300/300?2">
+    <img src="{{.Image}}" alt="{{.Name}}">
 
-<h2>BTS</h2>
+    <div class="artist-info">
 
-<p>Created: 2010</p>
+        <h2>{{.Name}}</h2>
 
-<p>Members: 7</p>
+        <p>
+            <strong>Created:</strong>
+            {{.CreationDate}}
+        </p>
 
-<button>
+        <p>
+            <strong>Members:</strong>
+            {{len .Members}}
+        </p>
 
-View Details
+        <a href="/artist?id={{.ID}}" class="btn">
 
-</button>
+            View Details
 
-</div>
+        </a>
 
-<div class="artist-card">
-
-<img src="https://picsum.photos/300/300?3">
-
-<h2>Coldplay</h2>
-
-<p>Created: 1997</p>
-
-<p>Members: 4</p>
-
-<button>
-
-View Details
-
-</button>
+    </div>
 
 </div>
+
+{{end}}
 
 </section>
+
+{{end}}
