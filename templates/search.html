@@ -1,0 +1,59 @@
+{{define "content"}}
+
+<section class="search-results">
+
+<h1>Search Results</h1>
+
+<p>
+
+Showing results for
+
+<strong>"{{.Query}}"</strong>
+
+</p>
+
+{{if .Artists}}
+
+<div class="artist-grid">
+
+{{range .Artists}}
+
+<div class="artist-card">
+
+<img src="{{.Image}}" alt="{{.Name}}">
+
+<h2>{{.Name}}</h2>
+
+<p>
+
+Created:
+
+{{.CreationDate}}
+
+</p>
+
+<a href="/artist?id={{.ID}}" class="btn">
+
+View Details
+
+</a>
+
+</div>
+
+{{end}}
+
+</div>
+
+{{else}}
+
+<p>
+
+No artists found.
+
+</p>
+
+{{end}}
+
+</section>
+
+{{end}}
