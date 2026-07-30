@@ -50,7 +50,9 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Home Page - Routing Works!"))
 		return
 	}
+
 	if err := tmpl.ExecuteTemplate(w, "layout", artists); err != nil {
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+		return
 	}
 }
