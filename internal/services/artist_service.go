@@ -65,7 +65,6 @@ func (s *artistService) ArtistExists(id int) (bool, error) {
 		return false, err
 	}
 
-	// Check if the artist exists.
 	for _, artist := range artists {
 		if artist.ID == id {
 			return true, nil
@@ -74,4 +73,3 @@ func (s *artistService) ArtistExists(id int) (bool, error) {
 
 	return false, nil
 }
-
