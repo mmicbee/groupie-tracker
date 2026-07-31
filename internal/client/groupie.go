@@ -7,6 +7,7 @@ import (
 
 	"groupie-tracker/internal/models"
 )
+
 // BaseURL is the root URL of the Groupie Tracker API.
 const BaseURL = "https://groupietrackers.herokuapp.com/api"
 
