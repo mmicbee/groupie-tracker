@@ -21,11 +21,12 @@
         <a href="/">Home</a>
     </nav>
 
-    <form action="/search" method="GET">
+    <form action="/search" method="GET" class="search-form">
         <input
             type="text"
             name="q"
-            placeholder="Search artists...">
+            placeholder="Search artists..."
+            autocomplete="off">
 
         <button type="submit">
             Search
@@ -45,6 +46,8 @@
     <p>Groupie Tracker © 2026</p>
 
 </footer>
+
+<script src="/static/js/search.js"></script>
 
 </body>
 </html>
