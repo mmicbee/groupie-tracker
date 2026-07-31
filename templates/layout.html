@@ -1,0 +1,54 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie Tracker</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <a href="/">🎵 Groupie Tracker</a>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+
+    <form action="/search" method="GET" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search artists..."
+            autocomplete="off">
+
+        <button type="submit">
+            Search
+        </button>
+    </form>
+
+</header>
+
+<main>
+
+    {{template "content" .}}
+
+</main>
+
+<footer>
+
+    <p>Groupie Tracker © 2026</p>
+
+</footer>
+
+<script src="/static/js/search.js"></script>
+
+</body>
+</html>
+{{end}}

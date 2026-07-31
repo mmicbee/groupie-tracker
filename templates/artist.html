@@ -1,0 +1,77 @@
+{{define "content"}}
+
+<section class="artist-page">
+
+<div class="artist-profile">
+
+<img src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+
+<div class="artist-details">
+
+<h1>{{.Artist.Name}}</h1>
+
+<p>
+
+<strong>Created:</strong>
+
+{{.Artist.CreationDate}}
+
+</p>
+
+<p>
+
+<strong>First Album:</strong>
+
+{{.Artist.FirstAlbum}}
+
+</p>
+
+<h2>Members</h2>
+
+<ul>
+
+{{range .Artist.Members}}
+
+<li>{{.}}</li>
+
+{{end}}
+
+</ul>
+
+</div>
+
+</div>
+
+<section class="concerts">
+
+<h2>Concert Schedule</h2>
+
+<table>
+
+<tr>
+
+<th>Location</th>
+
+<th>Date</th>
+
+</tr>
+
+{{range $location,$date := .Relation}}
+
+<tr>
+
+<td>{{$location}}</td>
+
+<td>{{$date}}</td>
+
+</tr>
+
+{{end}}
+
+</table>
+
+</section>
+
+</section>
+
+{{end}}
