@@ -360,4 +360,25 @@ footer {
     }
 }
 
-@medi
+@media(max-width:500px){
+    .header{
+        padding: 20px;
+    }
+
+    nav{
+        gap: 15px;
+    }
+
+    .hero{
+        padding: 60px 20px;
+    }
+
+    .artist-card img{
+        height: 220px;
+    }
+
+    .btn{
+        width:100%;
+        text-align: center;
+    }
+}
