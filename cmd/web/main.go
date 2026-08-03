@@ -22,3 +22,4 @@ func main() {
 		log.Fatalf("[FATAL] server crashed: %v", err)
 	}
 }
+
