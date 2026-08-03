@@ -1,8 +1,8 @@
 package router
 
 import (
-	"net/http"
 	"groupie-tracker/internal/handlers"
+	"net/http"
 )
 
 func SetupRoutes(h *handlers.Handler) *http.ServeMux {
