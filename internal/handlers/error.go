@@ -7,7 +7,7 @@ import (
 )
 
 type ErrorData struct {
-	StatusCOde int
+	StatusCode int
 	StatusMsg  string
 }
 
@@ -22,7 +22,7 @@ func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 		return
 	}
 	data := ErrorData{
-		StatusCOde: statusCode,
+		StatusCode: statusCode,
 		StatusMsg:  statusMsg,
 	}
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
