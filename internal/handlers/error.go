@@ -13,8 +13,17 @@ type ErrorData struct {
 
 // RenderError handles custom error templates with plain-text fallback
 func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
+	//1. Set the response header code immediately (only once)
 	w.WriteHeader(statusCode)
-	tmpl, err := template.ParseFiles("templates/layout.html", "templates/error.html")
+
+		//2. select the correct template based on the status code
+		errorTemplate := "templates/500.html"
+		if statusCode == http.StatusNotFound {
+			errorTemplate = "templates/404.html"
+		}
+
+		//3. Parse templates
+	tmpl, err := template.ParseFiles("templates/layout.html", errorTemplate)
 	if err != nil {
 		// Fallback to standard text if templates aren'nt ready yet
 		log.Printf("[ERROR] Could not load error template: %v)", err)
