@@ -47,7 +47,9 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 
 	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
 	if err != nil {
-		w.Write([]byte("Home Page - Routing Works!"))
+		log.Printf("[ERROR] Failed  to parse home templates: %v", err)
+		// Cleanly delegate to your centralized error system
+		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
 
