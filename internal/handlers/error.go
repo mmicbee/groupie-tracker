@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
@@ -28,16 +29,18 @@ func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 		log.Printf("[ERROR] Could not load error template: %v)", err)
 		// Do not use http.error here because it calls WriteHeader again.
 		// Write the text directly to response writer.
-		fmt.Fprintf(w, "%d - %s" statusMsg, statusCode)
+		fmt.Fprintf(w, "%d - %s", statusCode, statusMsg)
 		return
 	}
+
 	data := ErrorData{
 		StatusCode: statusCode,
 		StatusMsg:  statusMsg,
 	}
+	//4. Render the template
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Printf("[ERROR] Could not execute error template: %v", err)
-		http.Error(w, statusMsg, statusCode)
+		fmt.Fprintf(w, "%d - %s", statusCode, statusMsg)
 	}
 
 }
