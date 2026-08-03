@@ -4,13 +4,12 @@ import (
 	"groupie-tracker/internal/services"
 )
 
-// Handler holds dependencies for HTTP routing and logic execution
 type Handler struct {
+	// Remove the '*' before services.ArtistService and services.SearchService
 	ArtistService services.ArtistService
 	SearchService services.SearchService
 }
 
-// NewHandler initializes a new Handler with required service dependencies
 func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchService) *Handler {
 	return &Handler{
 		ArtistService: artistSvc,

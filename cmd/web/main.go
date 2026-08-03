@@ -9,28 +9,25 @@ import (
 )
 
 func main() {
-	// 1. Initialize services
+	// 1. Initialize concrete service instances
 	artistService := services.NewArtistService()
-	// NOTE: If NewArtistService handles search, use it below. 
-	// If a separate search service is needed, initialize it here.
+	searchService := services.NewSearchService(artistService)
 
-	// 2. Initialize handlers with service dependencies
-	h := handlers.NewHandler(artistService)
+	// 2. Initialize handlers with service dependencies (no pointers needed for interfaces!)
+	h := handlers.NewHandler(artistService, searchService)
 
-	// 3. Setup routes
+	// 3. Setup router & static files
 	mux := http.NewServeMux()
 
 	fileServer := http.FileServer(http.Dir("./static/"))
 	mux.Handle("/static/", http.StripPrefix("/static", fileServer))
 
-	mux.HandleFunc("/", h.Home)git 
+	mux.HandleFunc("/", h.Home)
 	mux.HandleFunc("/artist", h.Artist)
 	mux.HandleFunc("/search", h.Search)
 
-	// 4. Start server
-	log.Println("[INFO] Server listening on http://localhost:8080...")
-	err := http.ListenAndServe(":8080", mux)
-	if err != nil {
-		log.Fatalf("[FATAL] Server crashed: %v", err)
+	log.Println("[INFO] Starting server on http://localhost:8080")
+	if err := http.ListenAndServe(":8080", mux); err != nil {
+		log.Fatalf("[FATAL] Server failed to start: %v", err)
 	}
 }
