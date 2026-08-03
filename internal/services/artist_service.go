@@ -47,4 +47,3 @@ func ArtistExists(id int) (bool, error) {
 
 	return false, nil
 }
-
