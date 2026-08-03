@@ -5,6 +5,8 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+
+	"groupie-tracker/internal/models"
 )
 
 // artists handles incoming http requests for retrieving a specific artist's details
@@ -42,9 +44,12 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 // fix :maps whatever data struct for the frontend expectation
-	templateData := map[string]interface{}{
-		"Artist": artistData,
-		"Relation": artistData,
+	templateData := struct {
+		Artist  models.Artist
+		Relation map[string][]string
+	}{
+		Artist: artistData.Artist,
+		Relation: artistData.Relations,
 	}
 	// Execute specific layout template block and pass the data.
 	if err := tmpl.ExecuteTemplate(w, "layout", templateData); err != nil {
