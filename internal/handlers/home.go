@@ -52,10 +52,18 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
-
-	if err := tmpl.ExecuteTemplate(w, "layout", artists); err != nil {
+// fix : wrap the slice in an anonymous struct containing an artist field
+	templateData := struct {
+		Artists interface{}
+	}{
+		Artists: artists,
+	}
+// execute layout template block and pass the structured data.
+	if err := tmpl.ExecuteTemplate(w, "layout", templateData); err != nil {
+		//log the error for tracking
 		log.Printf("[ERROR] Failed to execute home template: %v", err)
-		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
+		//Do not call call RenderError here.
+		// if executeTemplate fails midway, response data have alredy streamed
 		return
 	}
 }
