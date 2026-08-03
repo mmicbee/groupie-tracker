@@ -5,7 +5,13 @@ import (
 	"groupie-tracker/internal/client"
 	"groupie-tracker/internal/models"
 )
+type ArtistService struct {
+    // fields
+	GetAllArtists() ([]models.Artist, error)
+    GetArtistDetails(id int) (models.ArtistPageData, error)
+}
 
+<<<<<<< Updated upstream
 // 1. Interface expected by main.go and handlers
 type ArtistService interface {
 	GetAllArtists() ([]models.Artist, error)
@@ -24,6 +30,14 @@ func NewArtistService() ArtistService {
 
 // GetAllArtists fetches all artists from the client API
 func (s *artistService) GetAllArtists() ([]models.Artist, error) {
+=======
+// Capital 'N' makes it visible/exported to main.go
+func NewArtistService() *ArtistService {
+    return &ArtistService{}
+}
+// GetAllArtists returns all artists from the API.
+func GetAllArtists() ([]models.Artist, error) {
+>>>>>>> Stashed changes
 	return client.GetArtists()
 }
 

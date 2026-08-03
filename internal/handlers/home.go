@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"groupie-tracker/internal/services"
+	"groupie-tracker/internal/models"
 )
 
 // Handler holds application dependencies like services.
@@ -14,7 +15,10 @@ type Handler struct {
 	SearchService services.SearchService
 }
 
+<<<<<<< Updated upstream
 // NewHandler initializes a new handler instance with injected services.
+=======
+>>>>>>> Stashed changes
 func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchService) *Handler {
 	return &Handler{
 		ArtistService: artistSvc,
@@ -36,8 +40,11 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusMethodNotAllowed, "405 Method Not Allowed")
 		return
 	}
+<<<<<<< Updated upstream
 
 	// Fetch artists using h.ArtistService
+=======
+>>>>>>> Stashed changes
 	artists, err := h.ArtistService.GetAllArtists()
 	if err != nil {
 		log.Printf("[ERROR] Failed to fetch artists: %v", err)

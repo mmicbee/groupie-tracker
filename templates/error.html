@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error {{.Code}}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; text-align: center; padding: 3rem; background: #121212; color: #fff; }
+        .error-card { max-width: 500px; margin: 0 auto; padding: 2rem; border-radius: 8px; background: #1e1e1e; }
+        h1 { font-size: 3rem; margin: 0; color: #ff5252; }
+        p { color: #ccc; margin-top: 1rem; }
+        a { color: #4caf50; text-decoration: none; display: inline-block; margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <h1>{{.Code}}</h1>
+        <p>{{.Message}}</p>
+        <a href="/">← Return Home</a>
+    </div>
+</body>
+</html>
