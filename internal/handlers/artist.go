@@ -41,8 +41,13 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
+// fix :maps whatever data struct for the frontend expectation
+	templateData := map[string]interface{}{
+		"Artist": artistData,
+		"Relation": artistData,
+	}
 	// Execute specific layout template block and pass the data.
-	if err := tmpl.ExecuteTemplate(w, "layout", artistData); err != nil {
+	if err := tmpl.ExecuteTemplate(w, "layout", templateData); err != nil {
 		log.Printf("[ERROR] Failed to excute artist template: %v", err)
 		return
 	}
