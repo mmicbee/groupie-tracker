@@ -40,6 +40,7 @@ func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 	//4. Render the template
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Printf("[ERROR] Could not execute error template: %v", err)
+		// Print plain text directly since headers are already written
 		fmt.Fprintf(w, "%d - %s", statusCode, statusMsg)
 	}
 
