@@ -1,11 +1,11 @@
 package models
 
-// HomePageData passes the artist slice to index.html
+// HomePageData passes data to index.html
 type HomePageData struct {
 	Artists []Artist
 }
 
-// ArtistPageData passes full artist details and relation mapping to artist.html
+// ArtistPageData consolidates artist details, locations, dates, and relations for artist.html
 type ArtistPageData struct {
 	Artist    Artist
 	Locations []string

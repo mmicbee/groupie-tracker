@@ -2,32 +2,30 @@ package services
 
 import (
 	"fmt"
+	"log"
+
 	"groupie-tracker/internal/client"
 	"groupie-tracker/internal/models"
 )
 
-// 1. Interface expected by main.go and handlers
+// ArtistService defines interface for artist operations
 type ArtistService interface {
 	GetAllArtists() ([]models.Artist, error)
-	GetArtistDetails(id int) (models.ArtistPageData, error)
+	GetArtistDetails(id int) (*models.ArtistPageData, error)
 	GetArtistByID(id int) (*models.Artist, error)
 	ArtistExists(id int) (bool, error)
 }
 
-// 2. Concrete struct implementation
 type artistService struct{}
 
-// 3. Constructor function expected by main.go
 func NewArtistService() ArtistService {
 	return &artistService{}
 }
 
-// GetAllArtists fetches all artists from the client API
 func (s *artistService) GetAllArtists() ([]models.Artist, error) {
 	return client.GetArtists()
 }
 
-// GetArtistByID returns a single artist by ID
 func (s *artistService) GetArtistByID(id int) (*models.Artist, error) {
 	artists, err := client.GetArtists()
 	if err != nil {
@@ -43,22 +41,34 @@ func (s *artistService) GetArtistByID(id int) (*models.Artist, error) {
 	return nil, fmt.Errorf("artist with ID %d not found", id)
 }
 
-// GetArtistDetails fetches and constructs the full ArtistPageData for artist.html
-func (s *artistService) GetArtistDetails(id int) (models.ArtistPageData, error) {
+func (s *artistService) GetArtistDetails(id int) (*models.ArtistPageData, error) {
 	artist, err := s.GetArtistByID(id)
 	if err != nil {
-		return models.ArtistPageData{}, err
+		return nil, err
 	}
 
-	// Stashing artist into PageData structure for the handler
-	pageData := models.ArtistPageData{
-		Artist: *artist,
+	relationsResp, err := client.GetRelations()
+	var relationsMap map[string][]string
+
+	if err != nil {
+		log.Printf("[WARN] Failed to fetch relations for artist %d: %v", id, err)
+	} else {
+		for _, rel := range relationsResp.Index {
+			if rel.ID == id {
+				relationsMap = rel.DatesLocations
+				break
+			}
+		}
+	}
+
+	pageData := &models.ArtistPageData{
+		Artist:    *artist,
+		Relations: relationsMap,
 	}
 
 	return pageData, nil
 }
 
-// ArtistExists checks whether an artist with the given ID exists
 func (s *artistService) ArtistExists(id int) (bool, error) {
 	artists, err := client.GetArtists()
 	if err != nil {

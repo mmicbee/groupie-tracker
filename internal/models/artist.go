@@ -1,7 +1,7 @@
 package models
 
 // Artist represents one artist or band returned by the Groupie Tracker API.
-// this struct(a custom data type) is a blueprint
+// This struct (a custom data type) is a blueprint.
 type Artist struct {
 	ID           int      `json:"id"`
 	Name         string   `json:"name"`
