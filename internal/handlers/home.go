@@ -54,6 +54,7 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := tmpl.ExecuteTemplate(w, "layout", artists); err != nil {
+		log.Printf("[ERROR] Failed to execute home template: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
