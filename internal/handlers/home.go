@@ -1,28 +1,24 @@
 package handlers
 
 import (
+	"groupie-tracker/internal/services"
 	"html/template"
 	"log"
 	"net/http"
-
-	"groupie-tracker/internal/services"
 )
 
-// Handler holds application dependencies like services.
+// Handle structural wrapper containing application dependancies
 type Handler struct {
 	ArtistService services.ArtistService
 	SearchService services.SearchService
 }
 
-// NewHandler initializes a new handler instance with injected services.
-func NewHandler(artistSvc services.ArtistService, searchSvc services.SearchService) *Handler {
-	return &Handler{
-		ArtistService: artistSvc,
-		SearchService: searchSvc,
-	}
+// NeeHandler initializes a new handler instance with injected services
+func NewHandler(s services.Service) *Handler {
+	return &Handler{Service: s}
 }
 
-// Home handles incoming HTTP requests for the main landing page.
+// Home handles incomming HTTP requests for the main landing page.
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 	// Strict URL path check to prevent catch-all routing (e.g., /unknown) from serving home.
 	if r.URL.Path != "/" {
@@ -56,3 +52,4 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 }
+
