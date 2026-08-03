@@ -25,9 +25,10 @@ func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 		//3. Parse templates
 	tmpl, err := template.ParseFiles("templates/layout.html", errorTemplate)
 	if err != nil {
-		// Fallback to standard text if templates aren'nt ready yet
 		log.Printf("[ERROR] Could not load error template: %v)", err)
-		http.Error(w, statusMsg, statusCode)
+		// Do not use http.error here because it calls WriteHeader again.
+		// Write the text directly to response writer.
+		fmt.Fprintf(w, "%d - %s" statusMsg, statusCode)
 		return
 	}
 	data := ErrorData{
