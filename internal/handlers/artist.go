@@ -36,7 +36,9 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 	// Execute the template and parse the artist data to the frontend
 	tmpl, err := template.ParseFiles("templates/layout.html", "templates/artist.html")
 	if err != nil {
-		w.Write([]byte("Artist Page for ID" + idStr + " -Routing works!"))
+		log.Printf("[ERROR] Failed to parse artist templates: %v", err)
+		// Cleanly delegate to your centralized error system
+		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
 	// Execute specific layout template block and pass the data.
