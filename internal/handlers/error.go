@@ -11,7 +11,7 @@ type ErrorData struct {
 	StatusMsg  string
 }
 
-// Render Error handles custom error templates with plain-text fallback
+// RenderError handles custom error templates with plain-text fallback
 func RenderError(w http.ResponseWriter, statusCode int, statusMsg string) {
 	w.WriteHeader(statusCode)
 	tmpl, err := template.ParseFiles("templates/layout.html", "templates/error.html")
