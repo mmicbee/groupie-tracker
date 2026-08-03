@@ -5,37 +5,29 @@ import (
 	"net/http"
 
 	"groupie-tracker/internal/handlers"
-	"groupie-tracker/internal/router"
 	"groupie-tracker/internal/services"
-	"groupie-tracker/internal/router"
-	"groupie-tracker/internal/handlers"
-
 )
 
 func main() {
-<<<<<<< Updated upstream
-	// Initialize services
+	// 1. Initialize services
 	artistService := services.NewArtistService()
 	searchService := services.NewSearchService(artistService)
 
-	// Inject services into handlers
-	appHandlers := handlers.NewHandler(artistService, searchService)
+	// 2. Initialize handlers with service dependencies
+	h := handlers.NewHandler(artistService, searchService)
 
-	// Set up router
-	mux := router.SetupRoutes(appHandlers)
-=======
-// Initialize services
-artistService := services.NewArtistService()
-searchService := services.NewSearchService()
+	// 3. Setup routes
+	mux := http.NewServeMux()
 
-// Initialize Handlers with Service dependancy
-appHandlers := handlers.NewHandler(artistService, searchService)
-// set up router 
-mux := router.SetupRoutes(appsHandlers)
->>>>>>> Stashed changes
+	fileServer := http.FileServer(http.Dir("./static/"))
+	mux.Handle("/static/", http.StripPrefix("/static", fileServer))
 
-	log.Println("[INFO] Starting server on http://localhost:8080...")
+	mux.HandleFunc("/", h.Home)
+	mux.HandleFunc("/artist", h.Artist)
+	mux.HandleFunc("/search", h.Search)
+
+	log.Println("[INFO] Starting server on http://localhost:8080")
 	if err := http.ListenAndServe(":8080", mux); err != nil {
-		log.Fatalf("[FATAL] Could not start server: %v", err)
+		log.Fatalf("[FATAL] Server failed to start: %v", err)
 	}
 }
