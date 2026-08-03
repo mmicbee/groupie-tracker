@@ -44,7 +44,6 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 	// Execute specific layout template block and pass the data.
 	if err := tmpl.ExecuteTemplate(w, "layout", artistData); err != nil {
 		log.Printf("[ERROR] Failed to excute artist template: %v", err)
-		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
 
