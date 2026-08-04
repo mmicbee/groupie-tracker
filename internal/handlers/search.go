@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"html/template"
 	"log"
 	"net/http"
@@ -33,7 +34,12 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 4. Render template
+	// 4. Wrap results in HomePageData so .Artists exists for index.html
+	data := HomePageData{
+		Artists: results,
+	}
+
+	// 5. Parse templates
 	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
 	if err != nil {
 		log.Printf("[ERROR] Template parsing failed: %v", err)
@@ -41,9 +47,14 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := tmpl.ExecuteTemplate(w, "layout", results); err != nil {
+	// 6. Execute template into buffer first to prevent superfluous WriteHeader calls
+	var buf bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&buf, "layout", data); err != nil {
 		log.Printf("[ERROR] Template execution failed: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
 		return
 	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = buf.WriteTo(w)
 }

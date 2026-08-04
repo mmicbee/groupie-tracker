@@ -1,6 +1,7 @@
 package services
 
 import (
+	"strconv"
 	"strings"
 
 	"groupie-tracker/internal/models"
@@ -22,21 +23,52 @@ func NewSearchService(artistSvc ArtistService) SearchService {
 	}
 }
 
-// SearchArtists performs basic case-insensitive filtering on artist names
+// SearchArtists performs case-insensitive filtering on name, members, dates, and album
 func (s *searchService) SearchArtists(query string) ([]models.Artist, error) {
 	allArtists, err := s.artistService.GetAllArtists()
 	if err != nil {
 		return nil, err
 	}
 
-	query = strings.ToLower(query)
+	query = strings.TrimSpace(strings.ToLower(query))
+	if query == "" {
+		return allArtists, nil
+	}
+
 	var matches []models.Artist
 
 	for _, artist := range allArtists {
-		if strings.Contains(strings.ToLower(artist.Name), query) {
+		if isMatch(artist, query) {
 			matches = append(matches, artist)
 		}
 	}
 
 	return matches, nil
+}
+
+// Helper function to check if query matches any artist field
+func isMatch(artist models.Artist, query string) bool {
+	// 1. Check Artist Name
+	if strings.Contains(strings.ToLower(artist.Name), query) {
+		return true
+	}
+
+	// 2. Check Creation Date
+	if strings.Contains(strconv.Itoa(artist.CreationDate), query) {
+		return true
+	}
+
+	// 3. Check First Album Date
+	if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
+		return true
+	}
+
+	// 4. Check Member Names
+	for _, member := range artist.Members {
+		if strings.Contains(strings.ToLower(member), query) {
+			return true
+		}
+	}
+
+	return false
 }
