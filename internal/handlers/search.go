@@ -40,7 +40,10 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// 5. Parse templates
-	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
+	tmpl, err := template.ParseFiles(
+	templatePath("layout.html"),
+	templatePath("index.html"),
+	)
 	if err != nil {
 		log.Printf("[ERROR] Template parsing failed: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
