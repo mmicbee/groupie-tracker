@@ -29,7 +29,10 @@ func (h *Handler) Artist(w http.ResponseWriter, r *http.Request) {
 		return // MUST RETURN
 	}
 
-	tmpl, err := template.ParseFiles("templates/layout.html", "templates/artist.html")
+	tmpl, err := template.ParseFiles(
+	templatePath("layout.html"),
+	templatePath("artist.html"),
+	)
 	if err != nil {
 		log.Printf("[ERROR] Failed to parse artist templates: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
