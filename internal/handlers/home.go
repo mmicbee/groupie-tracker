@@ -36,7 +36,10 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		Artists: artists,
 	}
 
-	tmpl, err := template.ParseFiles("templates/layout.html", "templates/index.html")
+	tmpl, err := template.ParseFiles(
+	templatePath("layout.html"),
+	templatePath("index.html"),
+	)
 	if err != nil {
 		log.Printf("[ERROR] Failed to parse home templates: %v", err)
 		RenderError(w, http.StatusInternalServerError, "500 Internal Server Error")
